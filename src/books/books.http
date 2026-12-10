@@ -1,0 +1,79 @@
+@host = http://localhost:3000/v1
+### ทดลองที่ 1: ส่ง price เป็นข้อความ และส่ง year เป็นค่าติดลบ
+POST {{host}}/books
+Content-Type: application/json
+{
+  "title": "",
+  "author": "ผู้ทดสอบ",
+  "category": "unknown_cat",
+  "price": "แพงมาก",
+  "year": -99
+}
+### ทดลองที่ 2: แอบส่งเขตข้อมูล id และ role เข้ามาพร้อมข้อมูลหนังสือ
+POST {{host}}/books
+Content-Type: application/json
+{
+  "id": 1,
+  "title": "หนังสือแทรกแซงรหัส",
+  "author": "ผู้ทดสอบ",
+  "category": "programming",
+  "price": 300,
+  "year": 2567,
+  "isVerified": true
+}
+
+@host = http://localhost:3000
+@base = {{host}}/v1/books
+
+### 1. GET Books Pagination
+GET {{base}}?page=1&limit=3
+
+### 2. GET Books Filter Category
+GET {{base}}?category=programming
+
+### 3. GET Books Invalid Page
+GET {{base}}?page=0
+
+### 4. GET Books Invalid Limit
+GET {{base}}?limit=100
+
+### 5. GET Books Search
+GET {{base}}/search?q=ฐานข้อมูล
+
+### 6. GET Books Search Missing Query
+GET {{base}}/search
+
+### 7. GET Book By ID
+GET {{base}}/3
+
+### 8. GET Book Not Found
+GET {{base}}/99
+
+### 9. GET Book Invalid ID
+GET {{base}}/abc
+
+### 10. POST Create Book
+POST {{base}}
+Content-Type: application/json
+
+{
+  "title": "การพัฒนาโปรแกรมด้วย NestJS",
+  "author": "นักศึกษาวิทยาการคอมพิวเตอร์",
+  "category": "programming",
+  "price": 350,
+  "year": 2568
+}
+
+### 11. PATCH Update Book
+PATCH {{base}}/3
+Content-Type: application/json
+
+{
+  "price": 450
+}
+
+### 12. DELETE Remove Book
+DELETE {{base}}/11
+
+### 13. GET Book Without Version
+GET {{host}}/books/3

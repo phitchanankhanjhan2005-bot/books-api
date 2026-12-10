@@ -1,0 +1,59 @@
+
+@host = http://localhost:3000
+@base = {{host}}/v1/equipments
+
+### 1. GET Equipments Pagination
+GET {{base}}?page=1&limit=3
+
+### 2. GET Equipments Filter Type
+GET {{base}}?type=camera
+
+### 3. GET Equipments Filter Status
+GET {{base}}?status=available
+
+### 4. GET Equipments Filter Both
+GET {{base}}?type=camera&status=available
+
+### 5. GET Equipments Search
+GET {{base}}/search?q=กล้อง
+
+### 6. GET Equipments Search Missing Query
+GET {{base}}/search
+
+### 7. GET Equipment By ID
+GET {{base}}/3
+
+### 8. GET Equipment Not Found
+GET {{base}}/99
+
+### 9. GET Equipment Invalid ID
+GET {{base}}/abc
+
+### 10. GET Equipment Invalid Type
+GET {{base}}?type=phone
+
+### 11. GET Equipment Invalid Status
+GET {{base}}?status=lost
+
+### 12. POST Create Equipment
+POST {{base}}
+Content-Type: application/json
+
+{
+  "name": "กล้อง Fujifilm",
+  "type": "camera",
+  "status": "available",
+  "pricePerDay": 400,
+  "year": 2568
+}
+
+### 13. PATCH Update Equipment
+PATCH {{base}}/3
+Content-Type: application/json
+
+{
+  "pricePerDay": 600
+}
+
+### 14. DELETE Remove Equipment
+DELETE {{base}}/11

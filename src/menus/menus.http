@@ -1,0 +1,56 @@
+
+@host = http://localhost:3000
+@base = {{host}}/v1/menus
+
+### 1. Pagination
+GET {{base}}?page=1&limit=3
+
+### 2. Filter Shop
+GET {{base}}?shop=ร้านป้าพร
+
+### 3. Filter Max Price
+GET {{base}}?maxPrice=40
+
+### 4. Filter Both
+GET {{base}}?shop=ร้านเครื่องดื่ม&maxPrice=30
+
+### 5. Search
+GET {{base}}/search?q=ข้าว
+
+### 6. Search Missing Query
+GET {{base}}/search
+
+### 7. By ID
+GET {{base}}/3
+
+### 8. Not Found
+GET {{base}}/99
+
+### 9. Invalid ID
+GET {{base}}/abc
+
+### 10. Invalid Max Price
+GET {{base}}?maxPrice=-1
+
+### 11. Create Menu
+POST {{base}}
+Content-Type: application/json
+
+{
+  "name": "ข้าวมันไก่",
+  "shop": "ร้านป้าพร",
+  "category": "rice",
+  "price": 50,
+  "spicyLevel": 0
+}
+
+### 12. Update Menu
+PATCH {{base}}/3
+Content-Type: application/json
+
+{
+  "price": 40
+}
+
+### 13. Remove Menu
+DELETE {{base}}/11
